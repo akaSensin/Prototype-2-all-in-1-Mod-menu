@@ -1,0 +1,8 @@
+*.obj
+*.res
+*.exp
+*.lib
+*.pdb
+*.ilk
+*.log
+Screenshots/

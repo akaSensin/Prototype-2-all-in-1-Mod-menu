@@ -1,0 +1,59 @@
+[center][size=5][b]Sensin Prototype 2 Mod[/b][/size]
+Made by Sensin (akaSensin on GitHub) | itssensin on Nexus Mods
+[url=https://bio.site/Sensin.mod]https://bio.site/Sensin.mod[/url] | [url=https://github.com/akaSensin]GitHub[/url] | [url=https://www.nexusmods.com/profile/Itssensin/mods]Nexus Mods[/url][/center]
+
+[line]
+
+[size=4][b]Overview[/b][/size]
+A pure native C++ proxy DLL ([b]winmm.dll[/b]) mod for [b]Prototype 2[/b] with gameplay multipliers, GTA-style car & tank driving, Photo Mode with Free Camera, Custom FOV, Time of Day control, a real-time Postcycle Color Editor with Share Codes, and 7 UI languages. No Lua scripts or external mod loaders required.
+
+[size=4][b]Features[/b][/size]
+[list]
+[*][b]Player:[/b] God Mode (F6), Jump Height Multiplier (1.0x - 10.0x), Punch / Attack Power Multiplier (1.0x - 25.0x)
+[*][b]World & Time:[/b] No Police / Disable Army (F8), No Vehicles including army vehicles & tanks (F9), Time of Day slider (0-24h), Lock Time toggle, Time Speed Multiplier (1x - 60x)
+[*][b]GTA-Style Vehicle Control (F7):[/b] Approach any car or tank and press F7 to enter and drive it on the ground (W/S throttle, A/D steer, Space brake, Shift boost). Heller is hidden inside and exits safely at the vehicle's current location.
+[*][b]Camera & Photo Mode (F11 / F12):[/b] Free Camera while the world is paused, standalone Game World Pause, Disable HUD, Custom FOV (45 - 120 deg), and lossless PNG screenshot capture saved to the Screenshots folder.
+[*][b]Postcycle Color Editor:[/b] Live RGB, Brightness, Contrast, Saturation, Vignette, and Engine Exposure controls, built-in presets, plus Copy / Paste Share Codes (P2PC1:...) via clipboard so you can share your look with others.
+[*][b]7 Languages Built In:[/b] English, Egyptian Arabic, Russian, Portuguese, Spanish, German, and Turkish.
+[/list]
+
+[size=4][b]Important Notes & Compatibility[/b][/size]
+[list]
+[*][b]DRM Versions:[/b] This mod might not work on DRM-protected versions of Prototype 2.
+[*][b]Night Mode / Time of Day:[/b] Prototype 2 does not natively have a night mode. The mod's Time of Day option can simulate night and evening times, but at certain specific hours the lighting can look okay or ugly depending on the area — try different times to see what you like best.
+[*][b]Remove Pedestrians (No NPCs):[/b] This option has been removed for now because the game engine respawns pedestrians again after 3 or 4 tries.
+[*][b]Future Updates:[/b] This mod will continue to receive updates and improvements in the future.
+[/list]
+
+[size=4][b]Installation[/b][/size]
+[list=1]
+[*]Extract [b]winmm.dll[/b] from the archive.
+[*]Copy [b]winmm.dll[/b] directly into your Prototype 2 game folder (next to [b]prototype2.exe[/b]).
+[*]Launch Prototype 2 normally.
+[/list]
+
+[size=4][b]Controls[/b][/size]
+[list]
+[*][b]F5 / Insert[/b] - Open or close the mod menu
+[*][b]Mouse or Arrows + Enter[/b] - Navigate menu (1-6 or Q/E switch tabs, Esc close)
+[*][b]F6[/b] - Toggle God Mode
+[*][b]F7[/b] - Enter or exit nearest car / tank
+[*][b]F8[/b] - Toggle No Police / Disable Army
+[*][b]F9[/b] - Toggle No Vehicles (civilian + army + tanks)
+[*][b]F11[/b] - Toggle Photo Mode (WASD move, Space/Ctrl up/down, Right-Mouse drag or Arrows look, Shift fast)
+[*][b]F12[/b] - Capture PNG screenshot to the Screenshots folder
+[/list]
+
+[size=4][b]Requirements[/b][/size]
+[list]
+[*]Prototype 2 (PC, 32-bit x86)
+[*]No external script hook or Lua loader needed
+[/list]
+
+[size=4][b]Bug Reporting[/b][/size]
+If you run into a crash or bug, please report it in the Bugs tab or comments and include:
+[list=1]
+[*][b]SensinPrototype2Mod.log[/b] from your Prototype 2 folder
+[*]Your game platform/store
+[*]Your exact game version and what you were doing when the issue happened
+[/list]
