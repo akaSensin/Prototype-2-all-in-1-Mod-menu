@@ -1,4 +1,4 @@
-# Sensin Prototype 2 Mod
+# Prototype 2 Mod
 
 Made by Sensin (akaSensin on GitHub) | itssensin on Nexus Mods  
 Links: https://bio.site/Sensin.mod  
