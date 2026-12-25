@@ -255,9 +255,9 @@ static int   g_draggingSliderId = -1;
 
 // Panel geometry
 static float g_winX = 44.0f;
-static float g_winY = 42.0f;
+static float g_winY = 36.0f;
 static constexpr float g_winW = 560.0f;
-static constexpr float g_winH = 556.0f;
+static constexpr float g_winH = 590.0f;
 static bool  g_draggingWin = false;
 static float g_dragOffX = 0.0f;
 static float g_dragOffY = 0.0f;
@@ -872,26 +872,44 @@ static void RenderMenu(IDirect3DDevice9* dev) {
         DrawTextStr(dev, FONT_SMALL, cx + 2.0f, cy, colTextMuted, "W/S throttle, A/D steer, Space brake, Shift boost, F7 enter/exit");
     } else if (Mod::g_Cfg.activeTab == 3) {
         DrawToggleRowW(dev, 0, cx, cy, cw, I18n::Tr(lang, I18n::S_PHOTO_MODE), "[F11]", &Mod::g_Cfg.photoMode, Mod::SetPhotoMode);
-        cy += 40.0f;
+        cy += 38.0f;
         DrawToggleRowW(dev, 1, cx, cy, cw, I18n::Tr(lang, I18n::S_WORLD_PAUSE), "", &Mod::g_Cfg.pauseWorld, Mod::SetPauseWorld);
-        cy += 40.0f;
+        cy += 38.0f;
         DrawToggleRowW(dev, 2, cx, cy, cw, I18n::Tr(lang, I18n::S_DISABLE_HUD), "", &Mod::g_Cfg.hideHud, Mod::SetHideHud);
-        cy += 40.0f;
-        DrawToggleRowW(dev, 3, cx, cy, cw, I18n::Tr(lang, I18n::S_CUSTOM_FOV), "", &Mod::g_Cfg.customFov, [](bool en) {
+        cy += 38.0f;
+        DrawToggleRowW(dev, 3, cx, cy, cw, I18n::Tr(lang, I18n::S_UNLOCK_FPS), "", &Mod::g_Cfg.unlockFps, Mod::SetUnlockFps);
+        cy += 38.0f;
+        DrawToggleRowW(dev, 4, cx, cy, cw, I18n::Tr(lang, I18n::S_FPS_CAMERA), "", &Mod::g_Cfg.fpsCamera, Mod::SetFpsCamera);
+        cy += 38.0f;
+        DrawToggleRowW(dev, 5, cx, cy, cw, I18n::Tr(lang, I18n::S_CUSTOM_FOV), "", &Mod::g_Cfg.customFov, [](bool en) {
             Mod::g_Cfg.customFov = en;
             Mod::ApplyLiveFOV();
         });
-        cy += 40.0f;
-        if (DrawSliderRowW(dev, 4, 6, cx, cy, cw, I18n::Tr(lang, I18n::S_FOV_DEG), &Mod::g_Cfg.fovDegrees, 45.0f, 120.0f, "%.0f deg")) {
+        cy += 38.0f;
+
+        float halfW = (cw - 8.0f) * 0.5f;
+        float rx = cx + halfW + 8.0f;
+
+        if (DrawSliderRowW(dev, 6, 6, cx, cy, halfW, I18n::Tr(lang, I18n::S_FOV_DEG), &Mod::g_Cfg.fovDegrees, 45.0f, 120.0f, "%.0f deg", 42.0f)) {
             if (Mod::g_Cfg.customFov) Mod::ApplyLiveFOV();
         }
-        cy += 50.0f;
-        DrawSliderRowW(dev, 5, 7, cx, cy, cw, I18n::Tr(lang, I18n::S_PHOTO_SPEED), &Mod::g_Cfg.photoCamSpeed, 4.0f, 60.0f, "%.0f m/s");
-        cy += 50.0f;
-        if (DrawButtonRowW(dev, 6, cx, cy, cw, 32.0f, I18n::Tr(lang, I18n::S_CAPTURE_PNG), true)) {
+        DrawSliderRowW(dev, 7, 22, rx, cy, halfW, I18n::Tr(lang, I18n::S_CAM_LEFT_RIGHT), &Mod::g_Cfg.camOffsetX, -3.0f, 3.0f, "%+.2f m", 42.0f);
+        cy += 47.0f;
+
+        DrawSliderRowW(dev, 8, 23, cx, cy, halfW, I18n::Tr(lang, I18n::S_FPS_HEIGHT), &Mod::g_Cfg.fpsHeightOffset, 0.8f, 2.5f, "%.2f m", 42.0f);
+        DrawSliderRowW(dev, 9, 24, rx, cy, halfW, I18n::Tr(lang, I18n::S_FPS_FORWARD), &Mod::g_Cfg.fpsForwardOffset, -0.5f, 1.0f, "%+.2f m", 42.0f);
+        cy += 47.0f;
+
+        DrawSliderRowW(dev, 10, 7, cx, cy, cw, I18n::Tr(lang, I18n::S_PHOTO_SPEED), &Mod::g_Cfg.photoCamSpeed, 4.0f, 60.0f, "%.0f m/s", 42.0f);
+        cy += 47.0f;
+
+        if (DrawButtonRowW(dev, 11, cx, cy, halfW, 30.0f, I18n::Tr(lang, I18n::S_CAPTURE_PNG), true)) {
             Mod::RequestScreenshot();
         }
-        cy += 38.0f;
+        if (DrawButtonRowW(dev, 12, rx, cy, halfW, 30.0f, I18n::Tr(lang, I18n::S_RESET_CAMERA), false)) {
+            Mod::ResetCameraSettings();
+        }
+        cy += 34.0f;
         DrawTextStr(dev, FONT_SMALL, cx + 2.0f, cy, colTextMuted, "Photo Cam: WASD move, Space/Ctrl up/down, RMB drag or Arrows look, Shift fast");
     } else if (Mod::g_Cfg.activeTab == 4) {
         // Postcycle / Color Editor tab
@@ -1107,7 +1125,7 @@ static void HandleMenuKey(WPARAM vk) {
     int maxIdx = 2;
     if (cfg.activeTab == 1) maxIdx = 4;
     else if (cfg.activeTab == 2) maxIdx = 3;
-    else if (cfg.activeTab == 3) maxIdx = 6;
+    else if (cfg.activeTab == 3) maxIdx = 12;
     else if (cfg.activeTab == 4) maxIdx = 8;
     else if (cfg.activeTab == 5) maxIdx = 2;
 
@@ -1131,10 +1149,16 @@ static void HandleMenuKey(WPARAM vk) {
             else if (cfg.selectedIndex == 2) cfg.tankMaxSpeed = fmaxf(10.0f, fminf(45.0f, cfg.tankMaxSpeed + dir * 2.0f));
             else if (cfg.selectedIndex == 3) cfg.enterVehicleRadius = fmaxf(8.0f, fminf(30.0f, cfg.enterVehicleRadius + dir * 1.0f));
         } else if (cfg.activeTab == 3) {
-            if (cfg.selectedIndex == 4) {
+            if (cfg.selectedIndex == 6) {
                 cfg.fovDegrees = fmaxf(45.0f, fminf(120.0f, cfg.fovDegrees + dir * 2.0f));
                 if (cfg.customFov) Mod::ApplyLiveFOV();
-            } else if (cfg.selectedIndex == 5) {
+            } else if (cfg.selectedIndex == 7) {
+                cfg.camOffsetX = fmaxf(-3.0f, fminf(3.0f, cfg.camOffsetX + dir * 0.15f));
+            } else if (cfg.selectedIndex == 8) {
+                cfg.fpsHeightOffset = fmaxf(0.8f, fminf(2.5f, cfg.fpsHeightOffset + dir * 0.05f));
+            } else if (cfg.selectedIndex == 9) {
+                cfg.fpsForwardOffset = fmaxf(-0.5f, fminf(1.0f, cfg.fpsForwardOffset + dir * 0.05f));
+            } else if (cfg.selectedIndex == 10) {
                 cfg.photoCamSpeed = fmaxf(4.0f, fminf(60.0f, cfg.photoCamSpeed + dir * 2.0f));
             }
         } else if (cfg.activeTab == 4) {
@@ -1167,8 +1191,11 @@ static void HandleMenuKey(WPARAM vk) {
             if (cfg.selectedIndex == 0) Mod::SetPhotoMode(!cfg.photoMode);
             else if (cfg.selectedIndex == 1) Mod::SetPauseWorld(!cfg.pauseWorld);
             else if (cfg.selectedIndex == 2) Mod::SetHideHud(!cfg.hideHud);
-            else if (cfg.selectedIndex == 3) { cfg.customFov = !cfg.customFov; Mod::ApplyLiveFOV(); }
-            else if (cfg.selectedIndex == 6) Mod::RequestScreenshot();
+            else if (cfg.selectedIndex == 3) Mod::SetUnlockFps(!cfg.unlockFps);
+            else if (cfg.selectedIndex == 4) Mod::SetFpsCamera(!cfg.fpsCamera);
+            else if (cfg.selectedIndex == 5) { cfg.customFov = !cfg.customFov; Mod::ApplyLiveFOV(); }
+            else if (cfg.selectedIndex == 11) Mod::RequestScreenshot();
+            else if (cfg.selectedIndex == 12) Mod::ResetCameraSettings();
         } else if (cfg.activeTab == 4) {
             if (cfg.selectedIndex == 0) { cfg.post.enabled = !cfg.post.enabled; Mod::ApplyEngineExposure(); }
         } else if (cfg.activeTab == 5) {

@@ -10,6 +10,7 @@ GitHub: https://github.com/akaSensin
 INSTALLATION
 1. Copy winmm.dll into your Prototype 2 game folder (the same folder as prototype2.exe).
 2. Launch Prototype 2 normally. No Lua scripts or external loaders are required.
+3. Settings are saved automatically to SensinPrototype2Mod.ini.
 
 CONTROLS
 - F5 / Insert : Open or close the mod menu
@@ -22,10 +23,12 @@ CONTROLS
 - F11 : Toggle Photo Mode (Free Camera + Game World Pause + Disable HUD)
   Photo Camera controls: WASD move, Space/Ctrl up/down, Right-Mouse drag or Arrow Keys look, Shift fast
 - F12 : Capture lossless PNG screenshot to the Screenshots folder (includes Postcycle grading)
+- Camera Tab : Remove 60 FPS Lock (ON by default at startup), FPS (First-Person) Camera + Eye Height/Forward, Camera Left/Right offset, Custom FOV, Photo Mode speed, and Reset Camera
 - World Tab : Set Time of Day (0-24h), Lock Time, or adjust Time Speed Multiplier (1x-60x)
 - Postcycle Tab : Edit colors live, apply presets, or Copy / Paste Share Codes (P2PC1:...) via clipboard
 
-IMPORTANT NOTES
+IMPORTANT NOTES & PERFORMANCE
+- 60 FPS Unlock & Optional DXVK: The 60 FPS unlock works automatically on startup. If you want even better performance and more FPS via Vulkan, you can optionally use DXVK, but you can skip this if you prefer.
 - DRM Compatibility: This mod might not work on DRM-protected versions of the game.
 - Time of Day / Night Mode: Prototype 2 does not have a native night mode. The Time of Day option can create night/evening looks, but at certain specific times it can look okay or ugly, so experiment with different hours to find what you like.
 - Remove Pedestrians: Removed for now because the game engine respawns pedestrians again after 3 or 4 attempts.
@@ -43,6 +46,7 @@ If you encounter a crash or bug, report it on Nexus Mods and include:
 طريقة التثبيت
 1. انسخ ملف winmm.dll وحطه في فولدر لعبة Prototype 2 (نفس الفولدر اللي فيه prototype2.exe).
 2. شغّل اللعبة عادي. المود شغال لوحده من غير Lua أو أي برامج خارجية.
+3. الإعدادات بتتحفظ تلقائياً في ملف SensinPrototype2Mod.ini.
 
 التحكم والاختصارات
 - F5 أو Insert : فتح وقفل قائمة المود
@@ -55,10 +59,12 @@ If you encounter a crash or bug, report it on Nexus Mods and include:
 - F11 : وضع التصوير (كاميرا حرة + وقف العالم + إخفاء الواجهة)
   تحكم كاميرا التصوير: WASD حركة، Space/Ctrl فوق وتحت، كليك يمين واسحب أو الأسهم للالتفاف، Shift سرعة
 - F12 : تصوير الشاشة بصيغة PNG في فولدر Screenshots (شامل تعديل الألوان)
+- تاب الكاميرا : فك قفل الـ 60 فريم (شغال تلقائياً عند التشغيل)، كاميرا منظور أول (FPS) مع تعديل الارتفاع والتقديم، تحريك الكاميرا يمين/شمال، تعديل زاوية الرؤية (FOV)، وزرار إعادة ضبط الكاميرا
 - تاب العالم : تغيير وقت اليوم (0-24 ساعة)، تثبيت الوقت، أو تسريع تعاقب الليل والنهار (1x-60x)
 - تاب الألوان (Postcycle) : عدّل الألوان مباشرة، اختار جاهز، أو انسخ والصق كود الألوان (P2PC1:...) لمشاركته مع صحابك
 
-ملاحظات مهمة
+ملاحظات مهمة والأداء
+- فك قفل الـ 60 فريم و DXVK (اختياري): فك قفل الـ 60 فريم شغال تلقائياً أول ما تفتح اللعبة. لو عايز أداء أحسن وفريمات أعلى عن طريق Vulkan تقدر تستخدم DXVK، بس دي خطوة اختيارية وتقدر تتجاهلها عادي.
 - نسخ الـ DRM: المود ممكن ما يشتغلش على النسخ اللي فيها حماية DRM.
 - وضع الليل وتغيير الوقت: اللعبة نفسها مفيهاش وضع ليل (Night Mode)، لكن أوبشن الوقت في المود يقدر يعمل ليل في أوقات معينة. في ساعات معينة الشكل بيبقى كويس وساعات تانية ممكن يبقى وحش، فجرّب الأوقات واختار اللي يعجبك.
 - إزالة الناس (Remove Peds): تم إيقاف الأوبشن ده حالياً لأن محرك اللعبة بيرجّع الناس تاني بعد 3 أو 4 محاولات.
@@ -76,6 +82,7 @@ If you encounter a crash or bug, report it on Nexus Mods and include:
 УСТАНОВКА
 1. Скопируйте файл winmm.dll в папку с игрой Prototype 2 (рядом с prototype2.exe).
 2. Запустите игру как обычно. Lua-скрипты и сторонние загрузчики не требуются.
+3. Настройки сохраняются автоматически в SensinPrototype2Mod.ini.
 
 УПРАВЛЕНИЕ
 - F5 / Insert : Открыть или закрыть меню мода
@@ -88,10 +95,12 @@ If you encounter a crash or bug, report it on Nexus Mods and include:
 - F11 : Фоторежим (свободная камера + пауза мира + скрытие HUD)
   Управление камерой: WASD движение, Space/Ctrl вверх/вниз, ПКМ или стрелки обзор, Shift быстро
 - F12 : Скриншот PNG в папку Screenshots (включает цветокоррекцию Postcycle)
+- Вкладка Камера : Снятие лимита 60 FPS (включено при запуске), FPS камера от 1-го лица, смещение камеры влево/вправо, свой FOV и сброс камеры
 - Вкладка Мир : Время суток (0-24ч), заморозка времени, ускорение времени (1x-60x)
 - Вкладка Цвет : Настройка цветов в реальном времени, пресеты и обмен кодами (P2PC1:...) через буфер обмена
 
-ВАЖНЫЕ ПРИМЕЧАНИЯ
+ВАЖНЫЕ ПРИМЕЧАНИЯ И ПРОИЗВОДИТЕЛЬНОСТЬ
+- Снятие лимита 60 FPS и DXVK (по желанию): Разблокировка 60 FPS работает автоматически при запуске. При желании вы можете использовать DXVK для ещё более высокого FPS через Vulkan, но это необязательно и можно пропустить.
 - Версии с DRM: Мод может не работать на версиях игры с защитой DRM.
 - Ночной режим / Время суток: В Prototype 2 нет встроенного ночного режима. Опция времени суток позволяет получить ночное освещение, но в некоторые часы оно может выглядеть хорошо, а в другие — некрасиво, поэтому подберите подходящее время вручную.
 - Удаление пешеходов: Функция временно отключена, так как движок игры снова спавнит пешеходов после 3-4 попыток.
@@ -109,6 +118,7 @@ If you encounter a crash or bug, report it on Nexus Mods and include:
 INSTALAÇÃO
 1. Copie winmm.dll para a pasta do jogo Prototype 2 (onde está prototype2.exe).
 2. Abra o Prototype 2 normalmente. Não precisa de scripts Lua nem carregadores externos.
+3. As configurações são salvas automaticamente em SensinPrototype2Mod.ini.
 
 CONTROLES
 - F5 / Insert : Abrir ou fechar o menu do mod
@@ -121,10 +131,12 @@ CONTROLES
 - F11 : Modo Foto (Câmera Livre + Pausa do Mundo + Ocultar HUD)
   Câmera Foto: WASD mover, Space/Ctrl subir/descer, botão direito do mouse ou Setas olhar, Shift rápido
 - F12 : Capturar screenshot PNG na pasta Screenshots (inclui cores do Postcycle)
+- Aba Câmera : Remover trava de 60 FPS (ativo ao iniciar), Câmera FPS (1ª pessoa), Câmera Esquerda/Direita, FOV personalizado e Resetar Câmera
 - Aba Mundo : Ajustar Hora do Dia (0-24h), Travar Hora e Velocidade do Tempo (1x-60x)
 - Aba Cores : Editar cores em tempo real, presets e Copiar / Colar Códigos (P2PC1:...) pela área de transferência
 
-NOTAS IMPORTANTES
+NOTAS IMPORTANTES E DESEMPENHO
+- Desbloqueio de 60 FPS e DXVK (Opcional): O desbloqueio de 60 FPS funciona automaticamente ao iniciar o jogo. Se quiser ainda mais desempenho e FPS usando Vulkan, você pode usar DXVK, mas isso é opcional e pode ser pulado.
 - Versões DRM: O mod pode não funcionar em versões do jogo com DRM.
 - Modo Noite / Hora do Dia: O jogo não possui modo noite nativo. A opção de Hora do Dia pode criar um visual noturno, mas em certos horários específicos pode ficar bom ou feio, então teste o horário que preferir.
 - Remover Pedestres: Removido por enquanto porque o motor do jogo faz os pedestres reaparecerem após 3 ou 4 tentativas.
@@ -142,6 +154,7 @@ Em caso de erro ou crash, reporte no Nexus Mods incluindo:
 INSTALACIÓN
 1. Copia winmm.dll en la carpeta de Prototype 2 (junto a prototype2.exe).
 2. Inicia Prototype 2 normalmente. No requiere scripts Lua ni cargadores externos.
+3. La configuración se guarda automáticamente en SensinPrototype2Mod.ini.
 
 CONTROLES
 - F5 / Insert : Abrir o cerrar el menú del mod
@@ -154,10 +167,12 @@ CONTROLES
 - F11 : Modo Foto (Cámara Libre + Pausa del Mundo + Ocultar HUD)
   Cámara Foto: WASD mover, Space/Ctrl subir/bajar, clic derecho o Flechas mirar, Shift rápido
 - F12 : Captura PNG en la carpeta Screenshots (incluye filtros Postcycle)
+- Pestaña Cámara : Quitar límite de 60 FPS (activo al iniciar), Cámara FPS (1ª persona), Cámara Izquierda/Derecha, FOV personalizado y Restablecer Cámara
 - Pestaña Mundo : Hora del Día (0-24h), Bloquear Hora y Velocidad del Tiempo (1x-60x)
 - Pestaña Colores : Edición en vivo, preajustes y Copiar / Pegar Códigos (P2PC1:...) con el portapapeles
 
-NOTAS IMPORTANTES
+NOTAS IMPORTANTES Y RENDIMIENTO
+- Desbloqueo de 60 FPS y DXVK (Opcional): El desbloqueo de 60 FPS funciona automáticamente al iniciar. Si quieres aún más rendimiento y FPS mediante Vulkan, puedes usar DXVK de forma opcional, pero puedes saltarlo sin problema.
 - Versiones con DRM: Es posible que el mod no funcione en versiones con DRM.
 - Modo Noche / Hora del Día: El juego no tiene modo noche nativo. La opción de Hora del Día puede crear un aspecto nocturno, aunque a ciertas horas específicas puede verse bien o feo; prueba las horas que más te gusten.
 - Quitar Peatones: Eliminado por ahora porque el motor del juego vuelve a generarlos después de 3 o 4 intentos.
@@ -175,6 +190,7 @@ Si encuentras un fallo o cierre, repórtalo en Nexus Mods adjuntando:
 INSTALLATION
 1. Kopiere winmm.dll in deinen Prototype 2 Spielordner (neben prototype2.exe).
 2. Starte Prototype 2 normal. Keine Lua-Skripte oder externe Loader nötig.
+3. Einstellungen werden automatisch in SensinPrototype2Mod.ini gespeichert.
 
 STEUERUNG
 - F5 / Insert : Mod-Menü öffnen oder schließen
@@ -187,10 +203,12 @@ STEUERUNG
 - F11 : Fotomodus (Freie Kamera + Welt pausieren + HUD ausblenden)
   Fotokamera: WASD bewegen, Space/Ctrl hoch/runter, Rechtsklick ziehen oder Pfeile schauen, Shift schnell
 - F12 : PNG-Screenshot im Ordner Screenshots speichern (inkl. Postcycle-Farben)
+- Tab Kamera : 60-FPS-Sperre entfernen (beim Start aktiv), FPS-Kamera (Ego-Perspektive), Kamera Links/Rechts, Eigenes FOV und Kamera zurücksetzen
 - Tab Welt : Tageszeit (0-24h), Zeit sperren und Zeitgeschwindigkeit (1x-60x)
 - Tab Farben : Live-Farbeditor, Presets und Share-Codes (P2PC1:...) über die Zwischenablage kopieren/einfügen
 
-WICHTIGE HINWEISE
+WICHTIGE HINWEISE & LEISTUNG
+- 60-FPS-Freischaltung & optionales DXVK: Die 60-FPS-Freischaltung funktioniert automatisch beim Start. Wenn du über Vulkan noch mehr Leistung und FPS möchtest, kannst du optional DXVK verwenden – du kannst diesen Schritt aber auch problemlos überspringen.
 - DRM-Versionen: Dieser Mod funktioniert möglicherweise nicht mit DRM-geschützten Versionen des Spiels.
 - Nachtmodus / Tageszeit: Das Spiel hat keinen nativen Nachtmodus. Mit der Tageszeit-Option lässt sich Nacht simulieren, aber zu bestimmten Uhrzeiten kann es gut oder unschön aussehen – probiere aus, was dir am besten gefällt.
 - Passanten entfernen: Vorerst entfernt, da die Spiel-Engine Passanten nach 3 bis 4 Versuchen erneut spawnt.
@@ -208,6 +226,7 @@ Bei Abstürzen oder Bugs melde dich auf Nexus Mods mit:
 KURULUM
 1. winmm.dll dosyasını Prototype 2 oyun klasörüne (prototype2.exe ile aynı klasöre) kopyalayın.
 2. Oyunu normal şekilde başlatın. Lua betiği veya harici yükleyici gerekmez.
+3. Ayarlar otomatik olarak SensinPrototype2Mod.ini dosyasına kaydedilir.
 
 KONTROLLER
 - F5 / Insert : Mod menüsünü aç / kapat
@@ -220,10 +239,12 @@ KONTROLLER
 - F11 : Fotoğraf Modu (Serbest Kamera + Dünyayı Duraklat + HUD Gizle)
   Fotoğraf Kamerası: WASD hareket, Space/Ctrl yukarı/aşağı, Sağ Tık sürükle veya Oklar bakış, Shift hızlı
 - F12 : Screenshots klasörüne PNG ekran görüntüsü alır (Postcycle renkleri dahil)
+- Kamera Sekmesi : 60 FPS Kilidini Kaldır (başlangıçta aktif), FPS (Birinci Şahıs) Kamera, Kamera Sol/Sağ kaydırma, Özel FOV ve Kamerayı Sıfırla
 - Dünya Sekmesi : Günün Saati (0-24s), Saati Kilitle ve Zaman Hızı Çarpanı (1x-60x)
 - Renkler Sekmesi : Canlı renk düzenleme, hazır ayarlar ve panodan Paylaşım Kodu (P2PC1:...) Kopyala / Yapıştır
 
-ÖNEMLİ NOTLAR
+ÖNEMLİ NOTLAR VE PERFORMANS
+- 60 FPS Kilidi Kaldırma ve İsteğe Bağlı DXVK: 60 FPS kilidi kaldırma başlangıçta otomatik olarak çalışır. Vulkan üzerinden daha fazla FPS ve performans isterseniz isteğe bağlı olarak DXVK kullanabilirsiniz, ancak bunu atlayabilirsiniz.
 - DRM Sürümleri: Mod, DRM korumalı oyun sürümlerinde çalışmayabilir.
 - Gece Modu / Günün Saati: Oyunun kendi gece modu yoktur. Günün Saati seçeneği ile gece görünümü elde edilebilir ancak belirli saatlerde iyi veya kötü görünebilir; beğendiğiniz saati deneyerek seçebilirsiniz.
 - Yayaları Kaldırma: Oyun motoru 3-4 denemeden sonra yayaları yeniden oluşturduğu için bu seçenek şimdilik kaldırıldı.

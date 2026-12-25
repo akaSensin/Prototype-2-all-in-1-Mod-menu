@@ -4,18 +4,36 @@ Made by Sensin (akaSensin on GitHub) | itssensin on Nexus Mods
 
 [line]
 
+[size=2][i]Disclaimer: This is an unofficial fan-made mod and is not affiliated with or endorsed by Radical Entertainment or Activision.[/i][/size]
+
+[b]Supported Languages / اللغات المدعومة:[/b]
+[list]
+[*]This mod supports English.
+[*]المود ده بيدعم العربية المصرية.
+[*]Этот мод поддерживает русский язык.
+[*]Este mod suporta Português.
+[*]Este mod soporta Español.
+[*]Dieser Mod unterstützt Deutsch.
+[*]Bu mod Türkçeyi destekler.
+[/list]
+
 [size=4][b]Overview[/b][/size]
-A pure native C++ proxy DLL ([b]winmm.dll[/b]) mod for [b]Prototype 2[/b] with gameplay multipliers, GTA-style car & tank driving, Photo Mode with Free Camera, Custom FOV, Time of Day control, a real-time Postcycle Color Editor with Share Codes, and 7 UI languages. No Lua scripts or external mod loaders required.
+A pure native C++ proxy DLL ([b]winmm.dll[/b]) mod for [b]Prototype 2[/b] with 60 FPS unlock on startup, gameplay multipliers, GTA-style car & tank driving, FPS (First-Person) & Left/Right camera controls, Photo Mode with Free Camera, Custom FOV, Time of Day control, a real-time Postcycle Color Editor with Share Codes, automatic settings saving, and 7 UI languages. No Lua scripts or external mod loaders required.
 
 [size=4][b]Features[/b][/size]
 [list]
+[*][b]60 FPS Lock Removal (Enabled on Startup):[/b] Unlocks the 60 FPS VSync cap automatically when the game launches, with a live toggle in the Camera tab.
 [*][b]Player:[/b] God Mode (F6), Jump Height Multiplier (1.0x - 10.0x), Punch / Attack Power Multiplier (1.0x - 25.0x)
 [*][b]World & Time:[/b] No Police / Disable Army (F8), No Vehicles including army vehicles & tanks (F9), Time of Day slider (0-24h), Lock Time toggle, Time Speed Multiplier (1x - 60x)
 [*][b]GTA-Style Vehicle Control (F7):[/b] Approach any car or tank and press F7 to enter and drive it on the ground (W/S throttle, A/D steer, Space brake, Shift boost). Heller is hidden inside and exits safely at the vehicle's current location.
-[*][b]Camera & Photo Mode (F11 / F12):[/b] Free Camera while the world is paused, standalone Game World Pause, Disable HUD, Custom FOV (45 - 120 deg), and lossless PNG screenshot capture saved to the Screenshots folder.
+[*][b]Camera & Photo Mode (F11 / F12):[/b] FPS (First-Person) Camera with Eye Height & Forward sliders, Camera Left / Right offset (-3.0m to +3.0m), Custom FOV (45 - 120 deg), Photo Mode Free Camera + Game World Pause + Disable HUD, Reset Camera button, and lossless PNG screenshot capture saved to the Screenshots folder.
 [*][b]Postcycle Color Editor:[/b] Live RGB, Brightness, Contrast, Saturation, Vignette, and Engine Exposure controls, built-in presets, plus Copy / Paste Share Codes (P2PC1:...) via clipboard so you can share your look with others.
+[*][b]Automatic Settings Save:[/b] Automatically remembers your camera, language, gameplay, and Postcycle settings in [b]SensinPrototype2Mod.ini[/b].
 [*][b]7 Languages Built In:[/b] English, Egyptian Arabic, Russian, Portuguese, Spanish, German, and Turkish.
 [/list]
+
+[size=4][b]Performance Tip (Optional DXVK)[/b][/size]
+The built-in [b]60 FPS unlock works out of the box[/b] on startup. If you want even better performance and higher FPS by running DirectX 9 over Vulkan, you can optionally use [b]DXVK[/b] alongside this mod — however, this is completely optional and you can safely skip it.
 
 [size=4][b]Important Notes & Compatibility[/b][/size]
 [list]

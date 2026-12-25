@@ -71,6 +71,9 @@ static HRESULT STDMETHODCALLTYPE Hook_Reset(IDirect3DDevice9* dev, D3DPRESENT_PA
     if (g_overlayInit) {
         Overlay::OnLostDevice();
     }
+    if (pp && Mod::g_Cfg.unlockFps) {
+        pp->PresentationInterval = D3DPRESENT_INTERVAL_IMMEDIATE;
+    }
     HRESULT hr = g_origReset(dev, pp);
     if (SUCCEEDED(hr) && g_overlayInit) {
         Overlay::OnResetDevice(dev);
@@ -150,6 +153,10 @@ static HRESULT STDMETHODCALLTYPE Hook_CreateDevice(
     D3DPRESENT_PARAMETERS* pp,
     IDirect3DDevice9** outDev
 ) {
+    if (pp && Mod::g_Cfg.unlockFps) {
+        pp->PresentationInterval = D3DPRESENT_INTERVAL_IMMEDIATE;
+        ModLog("CreateDevice: forced D3DPRESENT_INTERVAL_IMMEDIATE (60fps unlock on startup)");
+    }
     HRESULT hr = g_origCreateDevice(d3d, adapter, devType, focusWnd, behaviorFlags, pp, outDev);
     if (SUCCEEDED(hr) && outDev && *outDev) {
         g_device = *outDev;
@@ -246,6 +253,7 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID /*reserved*/) {
         DisableThreadLibraryCalls(hModule);
         InitWinmmProxy();
         ModLogInit();
+        Mod::LoadSettings();
         QueryPerformanceFrequency(&g_perfFreq);
         QueryPerformanceCounter(&g_lastTick);
 

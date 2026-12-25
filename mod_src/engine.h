@@ -37,6 +37,11 @@ struct Config {
 
     bool  customFov = false;
     float fovDegrees = 70.0f;          // 45 .. 120 deg
+    bool  unlockFps = true;            // remove 60fps VSync lock on startup
+    float camOffsetX = 0.0f;           // -3.0 .. +3.0 m (Left / Right)
+    bool  fpsCamera = false;           // First-person camera mode
+    float fpsHeightOffset = 1.68f;     // 0.8 .. 2.5 m
+    float fpsForwardOffset = 0.18f;    // -0.5 .. +1.0 m
     bool  pauseWorld = false;
     bool  hideHud = false;
     bool  photoMode = false;
@@ -99,6 +104,11 @@ bool PastePostcycleShareCode();
 void SetPauseWorld(bool paused);
 void SetHideHud(bool hidden);
 void SetPhotoMode(bool enabled);
+void SetUnlockFps(bool unlock);
+void SetFpsCamera(bool enabled);
+void ResetCameraSettings();
+void LoadSettings();
+void SaveSettings();
 void RequestScreenshot();
 void NotifyStatus(const char* text, float seconds = 2.2f);
 const char* GetNotification(float* outAlpha);

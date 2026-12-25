@@ -5,10 +5,13 @@ Links: https://bio.site/Sensin.mod
 Nexus Mods: https://www.nexusmods.com/profile/Itssensin/mods  
 GitHub: https://github.com/akaSensin
 
-A native C++ proxy DLL (`winmm.dll`) gameplay, vehicle control, camera, time, and postcycle color editor mod for **Prototype 2** (no Lua scripts or external mod loaders required).
+*Disclaimer: This is an unofficial fan-made mod and is not affiliated with or endorsed by Radical Entertainment or Activision.*
+
+A native C++ proxy DLL (`winmm.dll`) gameplay, vehicle control, camera, 60 FPS unlock, time, and postcycle color editor mod for **Prototype 2** (no Lua scripts or external mod loaders required).
 
 ## Features
 
+- **60 FPS Lock Removal (Enabled on Startup):** Unlocks the 60 FPS VSync cap automatically at launch, with a live toggle in the `Camera` tab.
 - **Player**
   - God Mode (`F6`)
   - Jump Height Multiplier (`1.0x` - `10.0x`)
@@ -24,16 +27,24 @@ A native C++ proxy DLL (`winmm.dll`) gameplay, vehicle control, camera, time, an
   - Player is hidden and silenced inside the vehicle and exits safely at the vehicle's current location
   - Adjustable Car Max Speed, Tank Max Speed, and Enter Radius
 - **Camera & Photo Mode**
-  - Photo Mode (`F11`): Free Camera + Game World Pause + Disable HUD
-  - Standalone Game World Pause and Disable HUD toggles
+  - FPS (First-Person) Camera with Eye Height & Forward sliders
+  - Camera Left / Right offset (`-3.0m` to `+3.0m`)
   - Custom FOV (`45` - `120` degrees)
+  - Photo Mode (`F11`): Free Camera + Game World Pause + Disable HUD
+  - Reset Camera button
   - Lossless PNG Screenshot capture (`F12`, saved to the `Screenshots` folder, includes Postcycle grading and excludes mod UI)
 - **Postcycle / Color Editor**
   - Real-time D3D9 pixel shader grading (Red, Green, Blue, Brightness, Contrast, Saturation, Vignette) + Engine Exposure
   - Built-in presets (Default, Warm, Noir, Cold, Infected, Vivid)
   - **Share Codes**: Copy and Paste your Postcycle color settings (`P2PC1:...`) via the Windows clipboard
+- **Automatic Settings Persistence**
+  - Saves and restores your camera, language, gameplay, and Postcycle settings automatically in `SensinPrototype2Mod.ini`.
 - **7 Built-in UI Languages**
   - English, Egyptian Arabic, Russian, Portuguese, Spanish, German, and Turkish
+
+## Performance Tip (Optional DXVK)
+
+- The built-in **60 FPS unlock works out of the box** on startup. If you want even better performance and higher FPS via Vulkan, you can optionally use **DXVK**, though you can skip this if you prefer.
 
 ## Important Notes & Known Limitations
 
