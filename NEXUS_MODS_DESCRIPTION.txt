@@ -22,7 +22,7 @@ A pure native C++ proxy DLL ([b]winmm.dll[/b]) mod for [b]Prototype 2[/b] with 6
 
 [size=4][b]Features[/b][/size]
 [list]
-[*][b]60 FPS Lock Removal (Enabled on Startup):[/b] Unlocks the 60 FPS VSync cap automatically when the game launches, with a live toggle in the Camera tab.
+[*][b]60 FPS Lock Removal & Mouse Latency/Stutter Fix (Enabled on Startup):[/b] Unlocks the 60 FPS VSync cap automatically when the game launches (with a live toggle in the Camera tab), paired with a 1-frame GPU queue limit, 1ms timer precision, and smooth high-FPS frame pacing ([b]FpsLimit=120[/b] default in [b]SensinPrototype2Mod.ini[/b], set to [b]0[/b] for uncapped) to eliminate mouse movement delay, lag, and stutter at high FPS.
 [*][b]Player:[/b] God Mode (F6), Jump Height Multiplier (1.0x - 10.0x), Punch / Attack Power Multiplier (1.0x - 25.0x)
 [*][b]World & Time:[/b] No Police / Disable Army (F8), No Vehicles including army vehicles & tanks (F9), Time of Day slider (0-24h), Lock Time toggle, Time Speed Multiplier (1x - 60x)
 [*][b]GTA-Style Vehicle Control (F7):[/b] Approach any car or tank and press F7 to enter and drive it on the ground (W/S throttle, A/D steer, Space brake, Shift boost). Heller is hidden inside and exits safely at the vehicle's current location.

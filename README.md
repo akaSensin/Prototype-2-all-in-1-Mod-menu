@@ -11,7 +11,7 @@ A native C++ proxy DLL (`winmm.dll`) gameplay, vehicle control, camera, 60 FPS u
 
 ## Features
 
-- **60 FPS Lock Removal (Enabled on Startup):** Unlocks the 60 FPS VSync cap automatically at launch, with a live toggle in the `Camera` tab.
+- **60 FPS Lock Removal & Mouse Latency/Stutter Fix (Enabled on Startup):** Unlocks the 60 FPS VSync cap automatically at launch with a live toggle in the `Camera` tab, paired with a 1-frame D3D9 GPU queue limit, 1ms system timer precision, and smooth high-FPS frame pacing (`FpsLimit=120` by default in `SensinPrototype2Mod.ini`, configurable from `0` = uncapped to `360`) to eliminate mouse movement delay, lag, and stutter at high framerates.
 - **Player**
   - God Mode (`F6`)
   - Jump Height Multiplier (`1.0x` - `10.0x`)

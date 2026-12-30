@@ -26,7 +26,7 @@ void ModLogInit() {
         if (g_logFile) {
             SYSTEMTIME st{};
             GetLocalTime(&st);
-            fprintf(g_logFile, "[%04d-%02d-%02d %02d:%02d:%02d] Sensin Prototype 2 Mod v1.3.0 initialized\n",
+            fprintf(g_logFile, "[%04d-%02d-%02d %02d:%02d:%02d] Sensin Prototype 2 Mod v1.3.1 initialized\n",
                 st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond);
             fflush(g_logFile);
         }

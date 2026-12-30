@@ -674,8 +674,13 @@ static void ForceSetCamFOV(void* p3dCam, float hfovRad) {
     float aspect = 1.777f;
     if (!IsPerspective3DCam(p3dCam, &aspect)) return;
     __try {
+        float vfovRad = HFovToVFov(hfovRad, aspect);
+        float curH = *(float*)((uint8_t*)p3dCam + 0x0C);
+        float curV = *(float*)((uint8_t*)p3dCam + 0x10);
+        if (fabsf(curH - hfovRad) < 0.0005f && fabsf(curV - vfovRad) < 0.0005f) {
+            return;
+        }
         if (g_origP3DCamSetVFOV) {
-            float vfovRad = HFovToVFov(hfovRad, aspect);
             *(float*)((uint8_t*)p3dCam + 0x10) = 0.0f; // clear cached VFOV so ucomiss never early-outs
             g_origP3DCamSetVFOV(p3dCam, vfovRad);
         }
@@ -939,6 +944,7 @@ static uint32_t HashPersistedSettings() {
     mix(&g_Cfg.tankMaxSpeed, sizeof(g_Cfg.tankMaxSpeed));
     mix(&g_Cfg.enterVehicleRadius, sizeof(g_Cfg.enterVehicleRadius));
     mix(&g_Cfg.unlockFps, sizeof(g_Cfg.unlockFps));
+    mix(&g_Cfg.fpsLimit, sizeof(g_Cfg.fpsLimit));
     mix(&g_Cfg.customFov, sizeof(g_Cfg.customFov));
     mix(&g_Cfg.fovDegrees, sizeof(g_Cfg.fovDegrees));
     mix(&g_Cfg.camOffsetX, sizeof(g_Cfg.camOffsetX));
@@ -973,6 +979,10 @@ void LoadSettings() {
     g_Cfg.tankMaxSpeed       = ReadIniFloat(path, "Vehicle", "TankMaxSpeed", 22.0f, 10.0f, 45.0f);
     g_Cfg.enterVehicleRadius = ReadIniFloat(path, "Vehicle", "EnterRadius", 15.0f, 8.0f, 30.0f);
     g_Cfg.unlockFps          = ReadIniBool(path, "Camera", "UnlockFps", true);
+    int fpsLim = GetPrivateProfileIntA("Camera", "FpsLimit", 120, path);
+    if (fpsLim < 0) fpsLim = 0;
+    if (fpsLim > 360) fpsLim = 360;
+    g_Cfg.fpsLimit           = fpsLim;
     g_Cfg.customFov          = ReadIniBool(path, "Camera", "CustomFov", false);
     g_Cfg.fovDegrees         = ReadIniFloat(path, "Camera", "FovDegrees", 70.0f, 45.0f, 120.0f);
     g_Cfg.camOffsetX         = ReadIniFloat(path, "Camera", "CamOffsetX", 0.0f, -3.0f, 3.0f);
@@ -1008,6 +1018,7 @@ void SaveSettings() {
     WriteIniFloat(path, "Vehicle", "TankMaxSpeed", g_Cfg.tankMaxSpeed);
     WriteIniFloat(path, "Vehicle", "EnterRadius", g_Cfg.enterVehicleRadius);
     WriteIniInt(path, "Camera", "UnlockFps", g_Cfg.unlockFps ? 1 : 0);
+    WriteIniInt(path, "Camera", "FpsLimit", g_Cfg.fpsLimit);
     WriteIniInt(path, "Camera", "CustomFov", g_Cfg.customFov ? 1 : 0);
     WriteIniFloat(path, "Camera", "FovDegrees", g_Cfg.fovDegrees);
     WriteIniFloat(path, "Camera", "CamOffsetX", g_Cfg.camOffsetX);
@@ -1731,7 +1742,8 @@ static void ScanWorld(float pPos[3]) {
     __try {
         GOMTable* gom = *(GOMTable**)(g_base + kRVA_GOM);
         if (!gom || !gom->begin || !gom->end || gom->end <= gom->begin) return;
-        uint32_t count = (uint32_t)(gom->end - gom->begin);
+        GOMSlot* scanEnd = (gom->cur && gom->cur > gom->begin && gom->cur <= gom->end) ? gom->cur : gom->end;
+        uint32_t count = (uint32_t)(scanEnd - gom->begin);
         if (count > 16384) count = 16384;
         for (uint32_t i = 0; i < count; ++i) {
             GOMSlot& s = gom->begin[i];
@@ -2063,7 +2075,7 @@ void TickEngine(float dt, bool gameFocused) {
             ModLog("First ScanWorld completed (vehicles=%d, peds=%d, nearby=%d)",
                 g_Status.activeVehiclesCount, g_Status.activePedsCount, g_Status.nearbyFound ? 1 : 0);
         }
-        g_worldScanTimer = g_Status.inVehicle ? 0.50f : 0.25f;
+        g_worldScanTimer = g_Status.inVehicle ? 0.75f : 0.50f;
     }
 }
 

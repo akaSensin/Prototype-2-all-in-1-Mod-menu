@@ -9,18 +9,27 @@
 
 extern void InitWinmmProxy();
 extern void FreeWinmmProxy();
+extern "C" FARPROC g_fp_timeBeginPeriod;
+extern "C" FARPROC g_fp_timeEndPeriod;
 
 using FnDirect3DCreate9 = IDirect3D9*(WINAPI*)(UINT);
 using FnCreateDevice    = HRESULT(STDMETHODCALLTYPE*)(IDirect3D9*, UINT, D3DDEVTYPE, HWND, DWORD, D3DPRESENT_PARAMETERS*, IDirect3DDevice9**);
 using FnReset           = HRESULT(STDMETHODCALLTYPE*)(IDirect3DDevice9*, D3DPRESENT_PARAMETERS*);
+using FnPresent         = HRESULT(STDMETHODCALLTYPE*)(IDirect3DDevice9*, CONST RECT*, CONST RECT*, HWND, CONST RGNDATA*);
 using FnEndScene        = HRESULT(STDMETHODCALLTYPE*)(IDirect3DDevice9*);
 
 static FnDirect3DCreate9 g_origDirect3DCreate9 = nullptr;
 static FnCreateDevice    g_origCreateDevice = nullptr;
 static FnReset           g_origReset = nullptr;
+static FnPresent         g_origPresent = nullptr;
 static FnEndScene        g_origEndScene = nullptr;
 
 static IDirect3DDevice9* g_device = nullptr;
+static IDirect3DQuery9*  g_frameQueries[2] = { nullptr, nullptr };
+static bool              g_frameQueryIssued[2] = { false, false };
+static int               g_frameQueryIdx = 0;
+static LARGE_INTEGER     g_lastPresentTick = {};
+static bool              g_timerPeriodSet = false;
 static HWND              g_gameHwnd = nullptr;
 static WNDPROC           g_origWndProc = nullptr;
 static bool              g_d3dHooked = false;
@@ -67,7 +76,29 @@ static void EnsureWndProcHook(HWND hwnd) {
     ModLog("Hooked WndProc on HWND %p", hwnd);
 }
 
+static void ReleaseFrameQueries() {
+    for (int i = 0; i < 2; ++i) {
+        if (g_frameQueries[i]) {
+            g_frameQueries[i]->Release();
+            g_frameQueries[i] = nullptr;
+        }
+        g_frameQueryIssued[i] = false;
+    }
+    g_frameQueryIdx = 0;
+}
+
+static void EnsureFrameQueries(IDirect3DDevice9* dev) {
+    if (!dev) return;
+    for (int i = 0; i < 2; ++i) {
+        if (!g_frameQueries[i]) {
+            dev->CreateQuery(D3DQUERYTYPE_EVENT, &g_frameQueries[i]);
+            g_frameQueryIssued[i] = false;
+        }
+    }
+}
+
 static HRESULT STDMETHODCALLTYPE Hook_Reset(IDirect3DDevice9* dev, D3DPRESENT_PARAMETERS* pp) {
+    ReleaseFrameQueries();
     if (g_overlayInit) {
         Overlay::OnLostDevice();
     }
@@ -78,6 +109,74 @@ static HRESULT STDMETHODCALLTYPE Hook_Reset(IDirect3DDevice9* dev, D3DPRESENT_PA
     if (SUCCEEDED(hr) && g_overlayInit) {
         Overlay::OnResetDevice(dev);
     }
+    g_lastPresentTick.QuadPart = 0;
+    return hr;
+}
+
+static HRESULT STDMETHODCALLTYPE Hook_Present(
+    IDirect3DDevice9* dev,
+    CONST RECT* srcRect,
+    CONST RECT* dstRect,
+    HWND dstWndOverride,
+    CONST RGNDATA* dirtyRegion
+) {
+    HRESULT hr = g_origPresent(dev, srcRect, dstRect, dstWndOverride, dirtyRegion);
+
+    if (SUCCEEDED(hr) && dev) {
+        // 1. Cap GPU pre-rendered frame queue to 1 frame to eliminate mouse input delay
+        EnsureFrameQueries(dev);
+        int cur = g_frameQueryIdx;
+        int prev = cur ^ 1;
+        if (g_frameQueries[cur]) {
+            if (SUCCEEDED(g_frameQueries[cur]->Issue(D3DISSUE_END))) {
+                g_frameQueryIssued[cur] = true;
+            }
+        }
+        if (g_frameQueries[prev] && g_frameQueryIssued[prev]) {
+            LARGE_INTEGER waitStart = {};
+            QueryPerformanceCounter(&waitStart);
+            const LONGLONG maxWaitTicks = (g_perfFreq.QuadPart > 0) ? (g_perfFreq.QuadPart / 20) : 0; // 50ms safety cap
+            while (g_frameQueries[prev]->GetData(nullptr, 0, D3DGETDATA_FLUSH) == S_FALSE) {
+                Sleep(0);
+                if (maxWaitTicks > 0) {
+                    LARGE_INTEGER now = {};
+                    QueryPerformanceCounter(&now);
+                    if ((now.QuadPart - waitStart.QuadPart) >= maxWaitTicks) break;
+                }
+            }
+            g_frameQueryIssued[prev] = false;
+        }
+        g_frameQueryIdx = prev;
+
+        // 2. Smooth high-precision frame pacing when UnlockFps is enabled to prevent
+        //    uncapped CPU/GPU saturation and Prototype 2 mouse/timer stutter
+        if (Mod::g_Cfg.unlockFps && Mod::g_Cfg.fpsLimit > 0 && g_perfFreq.QuadPart > 0) {
+            const double targetTicks = (double)g_perfFreq.QuadPart / (double)Mod::g_Cfg.fpsLimit;
+            LARGE_INTEGER now = {};
+            QueryPerformanceCounter(&now);
+            if (g_lastPresentTick.QuadPart > 0) {
+                const LONGLONG targetTime = g_lastPresentTick.QuadPart + (LONGLONG)targetTicks;
+                if (now.QuadPart < targetTime) {
+                    const double msPerTick = 1000.0 / (double)g_perfFreq.QuadPart;
+                    while (true) {
+                        QueryPerformanceCounter(&now);
+                        LONGLONG rem = targetTime - now.QuadPart;
+                        if (rem <= 0) break;
+                        double remMs = (double)rem * msPerTick;
+                        if (remMs > 2.0) {
+                            Sleep(1);
+                        } else {
+                            SwitchToThread();
+                        }
+                    }
+                }
+            }
+            QueryPerformanceCounter(&g_lastPresentTick);
+        } else {
+            g_lastPresentTick.QuadPart = 0;
+        }
+    }
+
     return hr;
 }
 
@@ -167,9 +266,10 @@ static HRESULT STDMETHODCALLTYPE Hook_CreateDevice(
         }
         if (!g_devHooked) {
             PatchVTable(*outDev, 16, (void*)Hook_Reset, (void**)&g_origReset);
+            PatchVTable(*outDev, 17, (void*)Hook_Present, (void**)&g_origPresent);
             PatchVTable(*outDev, 42, (void*)Hook_EndScene, (void**)&g_origEndScene);
             g_devHooked = true;
-            ModLog("Hooked IDirect3DDevice9::Reset & EndScene on %p", *outDev);
+            ModLog("Hooked IDirect3DDevice9::Reset, Present & EndScene on %p", *outDev);
         }
     }
     return hr;
@@ -252,6 +352,11 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID /*reserved*/) {
     if (reason == DLL_PROCESS_ATTACH) {
         DisableThreadLibraryCalls(hModule);
         InitWinmmProxy();
+        if (g_fp_timeBeginPeriod) {
+            using FnTimePeriod = UINT(WINAPI*)(UINT);
+            ((FnTimePeriod)g_fp_timeBeginPeriod)(1);
+            g_timerPeriodSet = true;
+        }
         ModLogInit();
         Mod::LoadSettings();
         QueryPerformanceFrequency(&g_perfFreq);
@@ -272,8 +377,14 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID /*reserved*/) {
             SetWindowLongPtrA(g_gameHwnd, GWLP_WNDPROC, (LONG_PTR)g_origWndProc);
             g_origWndProc = nullptr;
         }
+        ReleaseFrameQueries();
         Overlay::Shutdown();
         ModLogClose();
+        if (g_timerPeriodSet && g_fp_timeEndPeriod) {
+            using FnTimePeriod = UINT(WINAPI*)(UINT);
+            ((FnTimePeriod)g_fp_timeEndPeriod)(1);
+            g_timerPeriodSet = false;
+        }
         FreeWinmmProxy();
     }
     return TRUE;

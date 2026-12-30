@@ -965,7 +965,7 @@ static void RenderMenu(IDirect3DDevice9* dev) {
         // Mandatory Update tab
         DrawRect(dev, cx, cy, cw, 64.0f, colBgCard);
         DrawBorder(dev, cx, cy, cw, 64.0f, colBorder);
-        DrawTextStr(dev, FONT_BODY, cx + 12.0f, cy + 12.0f, colText, "Sensin Prototype 2 Mod  v1.3.0");
+        DrawTextStr(dev, FONT_BODY, cx + 12.0f, cy + 12.0f, colText, "Sensin Prototype 2 Mod  v1.3.1");
         DrawTextStr(dev, FONT_SMALL, cx + 12.0f, cy + 36.0f, colTextMuted, "Native C++ proxy DLL (winmm.dll) - No Lua scripts required");
         cy += 76.0f;
 
@@ -1043,6 +1043,20 @@ static void RenderPrompts(IDirect3DDevice9* dev, float screenW, float screenH) {
 
 void Render(IDirect3DDevice9* device, HWND gameHwnd) {
     if (!device) return;
+
+    float notifAlpha = 0.0f;
+    const char* notif = Mod::GetNotification(&notifAlpha);
+    const bool hasPrompt = (!Mod::g_Cfg.hideHud || Mod::g_Cfg.menuOpen) && (Mod::g_Status.inVehicle || Mod::g_Status.nearbyFound);
+    const bool hasNotif = (notif && notifAlpha > 0.02f);
+    if (!Mod::g_Cfg.post.enabled && !Mod::g_Status.screenshotPending && !Mod::g_Cfg.menuOpen && !hasPrompt && !hasNotif) {
+        g_prevAsyncLButton = false;
+        g_mouseDown = false;
+        g_draggingWin = false;
+        g_draggingSliderId = -1;
+        g_mouseClicked = false;
+        return;
+    }
+
     if (!g_textCache.hdc) CreateDeviceResources(device);
 
     D3DVIEWPORT9 vp = {};

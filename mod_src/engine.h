@@ -38,6 +38,7 @@ struct Config {
     bool  customFov = false;
     float fovDegrees = 70.0f;          // 45 .. 120 deg
     bool  unlockFps = true;            // remove 60fps VSync lock on startup
+    int   fpsLimit = 120;              // smooth frame cap when UnlockFps is ON (0 = uncapped)
     float camOffsetX = 0.0f;           // -3.0 .. +3.0 m (Left / Right)
     bool  fpsCamera = false;           // First-person camera mode
     float fpsHeightOffset = 1.68f;     // 0.8 .. 2.5 m
